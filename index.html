@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Abdelrahman Elbehairy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,6 +151,36 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
   <section id="projects" aria-labelledby="projects-title">
     <div class="scale"><div class="bar" aria-hidden="true"></div><h2 id="projects-title">Projects</h2><div class="rule" aria-hidden="true"></div></div>
 
+    <!-- Project 0: newest -->
+    <article class="project">
+      <div class="project-head">
+        <div class="meta mono"><span><b>Dec 2026</b></span><span>Practice project</span><span>ArcGIS Pro &middot; Arcade</span></div>
+        <h3>Attribute Rules on a Water Utility Network</h3>
+      </div>
+      <div class="prose">
+        <p>Esri's Water Utility Network sample data model ships with validation rules only, so errors are found after the edit. I wrote three Arcade attribute rules for the water mains so the geodatabase blocks or corrects bad edits the moment they are made.</p>
+        <ul class="facts">
+          <li><b>Unit sync.</b> Diameter in inches and in millimetres are linked through the domains. Changing a Water Main from 6" to 12" updates the metric diameter from 150 mm to 300 mm with no manual step.</li>
+          <li><b>Construction status drives lifecycle status.</b> Setting a line to Abandoned switches its Lifecycle Status to Out of Service automatically, so abandoned lines no longer show as In Service.</li>
+          <li><b>Delete protection.</b> Deleting a main that has been in service for 9,831 days is refused with a message to set it to Out of Service instead, so the asset history stays in the network (rule <span class="mono">WL_ProtectAsBuilt</span>).</li>
+        </ul>
+        <p>What I learned: a rule that requires a value can stop editing completely when the default value in the data is Unknown. Choosing the right rule and understanding the data matter as much as writing the code.</p>
+        <ul class="tags" aria-label="Tools"><li>ArcGIS Pro</li><li>Arcade</li><li>Attribute rules</li><li>Utility Network</li><li>Geodatabase</li></ul>
+      </div>
+      <figure style="max-width:520px">
+          <img src="images/diameter-before-after.jpg" width="776" height="772" alt="Two attribute panes of a Water Main: diameter 6 inches with 150 mm, then 12 inches with 300 mm" loading="lazy">
+          <figcaption>Rule 1: the metric diameter followed the change from 6" to 12" (150 mm to 300 mm).</figcaption>
+      </figure>
+      <figure>
+          <img src="images/abandoned-out-of-service.jpg" width="1280" height="686" alt="ArcGIS Pro showing a selected Water Main with Construction Status Abandoned and Lifecycle Status Out of Service" loading="lazy">
+          <figcaption>Rule 2: Construction Status Abandoned gives Lifecycle Status Out of Service.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/delete-blocked.jpg" width="1280" height="684" alt="ArcGIS Pro error: Cannot delete an in-service line. Set Lifecycle Status to Out of Service instead." loading="lazy">
+        <figcaption>Rule 3: the delete is refused for a line in service since 2000.</figcaption>
+      </figure>
+    </article>
+
     <!-- Project 1 -->
     <article class="project">
       <div class="project-head">
@@ -226,11 +255,11 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
     <!-- Project 3 -->
     <article class="project">
       <div class="project-head">
-        <div class="meta mono"><span>ArcGIS StoryMaps</span><span>ArcGIS Online</span></div>
+        <div class="meta mono"><span>Practice project</span><span>ArcGIS StoryMaps</span><span>ArcGIS Online</span></div>
         <h3>Ain Shams University Story Map</h3>
       </div>
       <div class="prose">
-        <p>An interactive story map about Ain Shams University, built with ArcGIS StoryMaps on ArcGIS Online.</p>
+        <p>An interactive story map showing the faculties located at Ain Shams University, built with ArcGIS StoryMaps on ArcGIS Online as a practice exercise.</p>
         <div class="actions">
           <a class="btn" href="https://storymaps.arcgis.com/stories/500b8db5a1c3489aa258c6e5c6b896bf" target="_blank" rel="noopener">Open the story map</a>
         </div>
@@ -242,7 +271,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
     <div class="scale"><div class="bar" aria-hidden="true"></div><h2 id="training-title">Training and courses</h2><div class="rule" aria-hidden="true"></div></div>
     <ul class="timeline">
       <li>
-        <span class="when mono">Sep 2025</span>
+        <span class="when mono">Sep 2025 &ndash; Jan 2026</span>
         <div><span class="what">BIM-to-GIS training</span> <span class="where">KayTech Company</span></div>
         <p class="detail">Autodesk Revit MEP and Civil 3D workflows. Converted BIM models and engineering data into GIS-compatible datasets and prepared them for ArcGIS Pro, keeping geometry, attributes and coordinate systems.</p>
       </li>
@@ -309,5 +338,3 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
   });
 })();
 </script>
-
-</body></html>
